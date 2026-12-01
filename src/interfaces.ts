@@ -114,6 +114,7 @@ export interface AudioTrack {
     trackId?: string;
     /**
      * URL of the asset; can be local, a URL, or a streaming URL.
+     * Relative web paths (`assets/...`) resolve against Capacitor `public/` on Android and iOS.
      * If the asset is a stream, make sure that isStream is set to true,
      * otherwise the plugin can't properly handle the item's buffer.
      */

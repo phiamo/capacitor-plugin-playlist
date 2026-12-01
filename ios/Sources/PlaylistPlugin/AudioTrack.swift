@@ -102,8 +102,10 @@ final class AudioTrack: AVPlayerItem {
             track.isStream = isStreamStr.boolValue
         }
         
-        let albumArt = trackInfo["albumArt"] as? String
-        track.albumArt = albumArt != nil ? URL(string: albumArt!) : nil
+        if let albumArt = trackInfo["albumArt"] as? String,
+           !albumArt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            track.albumArt = CapacitorPublicAsset.resolve(albumArt)
+        }
         
         track.trackId = trackId
         track.assetUrl = assetUrl
@@ -158,9 +160,8 @@ final class AudioTrack: AVPlayerItem {
             print("AudioTrack: downloadId=\(downloadId) has no localAssetURL")
         }
         if let assetUrlString = trackInfo["assetUrl"] as? String,
-           !assetUrlString.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-           let url = URL(string: assetUrlString) {
-            return url
+           !assetUrlString.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return CapacitorPublicAsset.resolve(assetUrlString)
         }
         return nil
     }

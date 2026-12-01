@@ -99,6 +99,9 @@ await player.play();
 ### Tracks and sources
 
 - Remote URLs, local files (`file://` or app-resolved paths), and streams
+- A relative or root-relative web path (`assets/sounds/a.mp3`, `/assets/sounds/a.mp3`) is read from
+  Capacitor `public/` on Android and iOS. `https://localhost/...` is WebView-only and is not a
+  playback URL (`https://localhost/queued` is still the queued-track sentinel)
 - Set `isStream: true` on streaming URLs so pause/resume buffering behaves correctly. This does not
   affect how the source is parsed — HLS is picked up automatically from an `.m3u8` path, and anything
   else is sniffed

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [8.4.11] - 2026-12-01
+
+### Fixed
+- **Android / iOS:** relative `assetUrl` / `albumArt` paths (`assets/...`) play from Capacitor `public/` instead of being opened as a host filesystem path (`No such file or directory` on Android, issue #149).
+- **Android:** drop the `kotlin-stdlib` dependency that referenced unset `rootProject.ext.kotlin_version` on Capacitor 6+ apps.
+
 ## [8.4.10] - 2026-11-26
 
 ### Changed

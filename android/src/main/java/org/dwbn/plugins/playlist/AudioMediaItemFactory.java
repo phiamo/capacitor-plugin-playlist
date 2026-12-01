@@ -44,14 +44,15 @@ public final class AudioMediaItemFactory {
     AudioTrack track,
     AudioDrmSession drmSession
   ) {
-    Uri uri = (url == null || url.isEmpty()) ? Uri.EMPTY : Uri.parse(url);
+    String resolved = CapacitorPublicAsset.resolve(url);
+    Uri uri = (resolved == null || resolved.isEmpty()) ? Uri.EMPTY : Uri.parse(resolved);
     MediaItem.Builder builder = new MediaItem.Builder().setUri(uri);
     if (track != null && track.getTrackId() != null) {
       builder.setMediaId(track.getTrackId());
     } else if (track != null && drmSession != null) {
       builder.setMediaId("audio-" + track.getId());
     }
-    String mimeType = resolveMimeType(url, declaredMimeType);
+    String mimeType = resolveMimeType(resolved != null ? resolved : url, declaredMimeType);
     if (mimeType != null) {
       builder.setMimeType(mimeType);
     }
@@ -92,7 +93,7 @@ public final class AudioMediaItemFactory {
     if (artwork == null || artwork.isEmpty()) {
       return null;
     }
-    return artwork;
+    return CapacitorPublicAsset.resolve(artwork);
   }
 
   /**
