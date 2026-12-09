@@ -17,7 +17,7 @@ import org.robolectric.annotation.Config
  * `MediaService.onCreate()`) must not be dropped — it should be replayed once `attachPlayer` runs.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28])
+@Config(sdk = [34])
 class PlaylistManagerAttachDrainTest {
 
     private fun track(id: String): AudioTrack {

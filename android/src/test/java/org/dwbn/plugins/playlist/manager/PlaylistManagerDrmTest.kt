@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
 import java.util.function.Consumer
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28])
+@Config(sdk = [34])
 @UnstableApi
 class PlaylistManagerDrmTest {
 

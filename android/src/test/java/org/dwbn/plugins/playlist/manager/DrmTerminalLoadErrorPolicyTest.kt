@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
 import java.io.IOException
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28])
+@Config(sdk = [34])
 @UnstableApi
 class DrmTerminalLoadErrorPolicyTest {
 

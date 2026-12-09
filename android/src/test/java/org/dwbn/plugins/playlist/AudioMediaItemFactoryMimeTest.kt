@@ -12,7 +12,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28])
+@Config(sdk = [34])
 class AudioMediaItemFactoryMimeTest {
 
     /** Issue #144: isStream must no longer force the HLS parser onto a progressive stream. */
