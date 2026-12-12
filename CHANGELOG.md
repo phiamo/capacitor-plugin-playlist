@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [8.4.12] - 2026-12-13
+
+### Fixed
+- **Android:** `replaceItem` of the current track keeps `playWhenReady`. ExoPlayer `isPlaying` is still false while BUFFERING after `playTrackById`, so swapping in the DRM URL used to finish paused and needed a second play tap.
+
 ## [8.4.11] - 2026-12-01
 
 ### Fixed

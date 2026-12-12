@@ -379,7 +379,9 @@ class PlaylistManager(private val application: Application) {
         }
 
         val isCurrent = existing == currentItem
-        val wasPlaying = isPlaying
+        val startPaused = PlaylistPlaybackPolicy.startPausedAfterCurrentReplace(
+            player?.playWhenReady == true
+        )
         val progress = getCurrentProgress()
         val seekPosition: Long = progress?.position ?: 0
 
@@ -412,7 +414,7 @@ class PlaylistManager(private val application: Application) {
 
         if (isCurrent) {
             startedDrmKey = null
-            beginPlayback(seekPosition, !wasPlaying)
+            beginPlayback(seekPosition, startPaused)
         } else {
             playlistHandler?.updateMediaControls()
         }

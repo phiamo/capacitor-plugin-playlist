@@ -128,6 +128,14 @@ object PlaylistPlaybackPolicy {
     fun shouldSeekPlayByIdInPlace(shouldBeginPlayback: Boolean, hasPosition: Boolean): Boolean =
         !shouldBeginPlayback && hasPosition
 
+    /**
+     * `replaceItem` of the current track must keep [playWhenReady]. ExoPlayer `isPlaying` is false
+     * while BUFFERING after `playTrackById`, so snapshotting `isPlaying` left the swap paused
+     * (user had to tap play a second time).
+     */
+    @JvmStatic
+    fun startPausedAfterCurrentReplace(playWhenReady: Boolean): Boolean = !playWhenReady
+
     /** An item played to its end and the player moved on by itself (not a seek or list change). */
     @JvmStatic
     fun isNaturalItemEnd(transitionReason: Int): Boolean =

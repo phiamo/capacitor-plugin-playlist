@@ -350,6 +350,43 @@ class PlaylistManagerDrmTest {
     }
 
     @Test
+    fun replaceItem_currentWhilePlayWhenReady_keepsPlayWhenReady() {
+        val manager = PlaylistManager(RuntimeEnvironment.getApplication())
+        val player = ExoPlayer.Builder(RuntimeEnvironment.getApplication()).build()
+        try {
+            manager.attachPlayer(player)
+            assertNull(manager.setAllItems(listOf(plain("a")), PlaylistItemOptions(JSONObject())))
+            player.playWhenReady = true
+            assertFalse(player.isPlaying)
+
+            manager.replaceItem(0, "a", plain("b"))
+
+            assertTrue(player.playWhenReady)
+        } finally {
+            manager.detachPlayer()
+            player.release()
+        }
+    }
+
+    @Test
+    fun replaceItem_currentWhilePaused_staysPaused() {
+        val manager = PlaylistManager(RuntimeEnvironment.getApplication())
+        val player = ExoPlayer.Builder(RuntimeEnvironment.getApplication()).build()
+        try {
+            manager.attachPlayer(player)
+            assertNull(manager.setAllItems(listOf(plain("a")), PlaylistItemOptions(JSONObject())))
+            player.playWhenReady = false
+
+            manager.replaceItem(0, "a", plain("b"))
+
+            assertFalse(player.playWhenReady)
+        } finally {
+            manager.detachPlayer()
+            player.release()
+        }
+    }
+
+    @Test
     fun replaceItem_currentWithPlaceholder_keepsTimelineInSync() {
         val manager = PlaylistManager(RuntimeEnvironment.getApplication())
         val player = ExoPlayer.Builder(RuntimeEnvironment.getApplication()).build()

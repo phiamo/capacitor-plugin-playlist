@@ -213,6 +213,12 @@ class PlaylistPlaybackPolicyTest {
     }
 
     @Test
+    fun replaceItem_currentWhileBuffering_doesNotStartPaused() {
+        assertFalse(PlaylistPlaybackPolicy.startPausedAfterCurrentReplace(playWhenReady = true))
+        assertTrue(PlaylistPlaybackPolicy.startPausedAfterCurrentReplace(playWhenReady = false))
+    }
+
+    @Test
     fun playTrackById_omittedPositionLeavesTheHead() {
         val ms = PlaylistPlaybackPolicy.playTrackByIdPositionMs(false, 0L, true, 40_000L)
         assertEquals(40_000L, ms)
