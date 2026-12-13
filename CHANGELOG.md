@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [8.4.13] - 2026-12-13
+
+### Fixed
+- **Android tests:** `CapacitorPublicAssetTest` runs on Robolectric SDK 34 like the other tests; CI only vendors that jar.
+
 ## [8.4.12] - 2026-12-13
 
 ### Fixed
