@@ -1,7 +1,7 @@
 {
   "name": "@dwbn/capacitor-plugin-playlist",
-  "version": "8.4.13",
-  "description": "Native audio playlists for Capacitor 8 (Android, iOS, Web): background playback, lock-screen controls, video handoff, Widevine and FairPlay DRM, offline protected HLS.",
+  "version": "9.0.0",
+  "description": "Native audio playlists for Capacitor 9 (Android, iOS, Web): background playback, lock-screen controls, video handoff, Widevine and FairPlay DRM, offline protected HLS.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
@@ -34,13 +34,13 @@
   "author": "phiamo",
   "license": "MIT",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.0.0"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.5.2",
-    "@capacitor/core": "^8.5.2",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
     "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "^8.5.2",
+    "@capacitor/ios": "^9.0.0",
     "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
@@ -55,7 +55,7 @@
     "vitest": "^5.0.1"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=8.0.0"
+    "@capacitor/core": ">=9.0.0"
   },
   "prettier": "@ionic/prettier-config",
   "swiftlint": "@ionic/swiftlint-config",

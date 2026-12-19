@@ -5,7 +5,7 @@ Native audio playlists for Capacitor on **Android**, **iOS** and **Web**. Suppor
 [![npm](https://img.shields.io/npm/v/@dwbn/capacitor-plugin-playlist?style=flat-square)](https://www.npmjs.com/package/@dwbn/capacitor-plugin-playlist)
 [![CI](https://img.shields.io/github/actions/workflow/status/phiamo/capacitor-plugin-playlist/release-package.yml?branch=main&style=flat-square)](https://github.com/phiamo/capacitor-plugin-playlist/actions/workflows/release-package.yml)
 [![license](https://img.shields.io/github/license/phiamo/capacitor-plugin-playlist?style=flat-square)](./LICENSE)
-[![Capacitor 8](https://img.shields.io/badge/capacitor-8-119EFF?style=flat-square)](https://capacitorjs.com)
+[![Capacitor 9](https://img.shields.io/badge/capacitor-9-119EFF?style=flat-square)](https://capacitorjs.com)
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W8V527Q5YX)
 
@@ -32,9 +32,9 @@ The plugins work on their own. drm-kit is optional and is added by the **app**, 
 | Video handoff | ✅ (with optional prewarm) | ✅ | stub (pause + position) |
 | DRM | ✅ Widevine via [drm-kit](./docs/drm.md) | ✅ FairPlay via [drm-kit](./docs/drm.md) | — |
 | Offline downloads | ✅ Widevine HLS | ✅ FairPlay HLS | — |
-| Minimum | Android 7 (API 24) and later | iOS 15 and later | modern browsers |
+| Minimum | Android 8 (API 26) and later | iOS 16 and later | modern browsers |
 
-Those are floors, not the only supported releases. Android API 24+ and iOS 15+ include current systems (iOS 18 through the current iOS). There is no upper cap. Requires **Capacitor 8** (`@capacitor/core >= 8.0.0`).
+Those are floors, not the only supported releases. There is no upper cap. Requires **Capacitor 9** (`@capacitor/core >= 9.0.0`).
 
 ## Install
 
@@ -93,7 +93,7 @@ Coming from `cordova-plugin-playlist`? The `RmxAudioPlayer` wrapper is a drop-in
 
 ## Versioning
 
-The major version follows Capacitor's major: **8.x targets Capacitor 8**, the same as [capacitor-video-player](https://github.com/phiamo/capacitor-video-player). Minor and patch versions are this plugin's own. There was never a 1.x–7.x: 8.0.0 came straight after 0.15.0 ([why](./docs/legacy.md)).
+The major version follows Capacitor's major: **9.x targets Capacitor 9**, the same as [capacitor-video-player](https://github.com/phiamo/capacitor-video-player). Minor and patch versions are this plugin's own. There was never a 1.x–7.x: 8.0.0 came straight after 0.15.0 ([why](./docs/legacy.md)).
 
 ## Not supported
 
