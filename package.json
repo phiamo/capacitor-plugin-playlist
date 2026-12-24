@@ -1,6 +1,6 @@
 {
   "name": "@dwbn/capacitor-plugin-playlist",
-  "version": "9.1.0",
+  "version": "9.0.1",
   "description": "Native audio playlists for Capacitor 9 (Android, iOS, Web): background playback, lock-screen controls, video handoff, Widevine and FairPlay DRM, offline protected HLS.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
