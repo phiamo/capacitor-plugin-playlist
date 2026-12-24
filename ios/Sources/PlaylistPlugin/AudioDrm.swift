@@ -19,6 +19,10 @@ public protocol AudioDrmSession: AnyObject {
     /// `AVPlayerItem` is built from `asset`.
     func attach(to asset: AVURLAsset)
     func start()
+    /// Reports whether the player plays (buffering counts as playing), also for changes from the
+    /// lock screen or an audio interruption. May repeat the same value. Forward it to drm-kit
+    /// `setPlaying(_:)`; a session without renewals ignores it.
+    func setPlaying(_ playing: Bool)
     func release()
     /// False when the host wrapper could not start a kit session (empty token/URLs).
     var hasKitSession: Bool { get }

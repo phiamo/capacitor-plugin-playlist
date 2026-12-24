@@ -676,6 +676,7 @@ class PlaylistManager(private val application: Application) {
             ) {
                 player?.playWhenReady = false
             }
+            reportPlayStateToDrmSession()
         }
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -1008,6 +1009,12 @@ class PlaylistManager(private val application: Application) {
             }
         }
         session?.start()
+        reportPlayStateToDrmSession()
+    }
+
+    private fun reportPlayStateToDrmSession() {
+        val exoPlayer = player ?: return
+        startedDrmKey?.let { drmSessions[it] }?.setPlaying(exoPlayer.playWhenReady)
     }
 
     private fun releaseSession(key: String) {
