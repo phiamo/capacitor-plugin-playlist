@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## [9.1.0] - 2026-12-24
+
+### Changed
+- **BREAKING (DRM hosts):** `AudioDrmSession` has a new required method `setPlaying`. The plugin reports play and pause to it, also from the lock screen, notification and audio focus. Forward it to drm-kit 0.5.0 `setPlaying`; sessions without renewals can ignore it. Apps without DRM need no change.
+
+### Fixed
+- **iOS:** a track with a start position could begin at 0:00. The item's `duration` and `status` events shared one debounce, so `readyToPlay` was dropped when it followed the duration within 0.5 s, and the deferred seek with it. A dropped `failed` also hid the error from JS.
 
 ## [9.0.0] - 2026-12-19
 

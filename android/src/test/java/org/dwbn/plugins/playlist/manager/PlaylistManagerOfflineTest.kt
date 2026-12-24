@@ -210,6 +210,8 @@ class PlaylistManagerOfflineTest {
             startCount++
         }
 
+        override fun setPlaying(playing: Boolean) {}
+
         override fun release() {
             releaseCount++
         }

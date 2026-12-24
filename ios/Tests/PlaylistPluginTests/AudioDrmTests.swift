@@ -215,6 +215,33 @@ final class RmxAudioPlayerDrmErrorRoutingTests: XCTestCase {
         }
     }
 
+    func test_playAndPause_areReportedToTheCurrentDrmSession() throws {
+        let session = FakeAudioDrmSession()
+        AudioDrm.setProvider(FakeAudioDrmProvider { _, _ in session })
+        defer { AudioDrm.setProvider(nil) }
+        let file = try makeSilentAudioFile(seconds: 20)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let track = try XCTUnwrap(AudioTrack.initWithDictionary([
+            "trackId": "track-1",
+            "assetUrl": file.absoluteString,
+            "drm": ["playbackSessionId": "sess-1"]
+        ]))
+        let player = RmxAudioPlayer()
+        player.initialize()
+        player.setTracks([track], startIndex: 0, startPosition: 0)
+        XCTAssertTrue(session.startCalled)
+        XCTAssertEqual(session.playStates.last, false)
+
+        player.playCommand(true)
+        expectation(for: NSPredicate { _, _ in session.playStates.last == true }, evaluatedWith: nil)
+        waitForExpectations(timeout: 5)
+
+        player.pauseCommand(true)
+        expectation(for: NSPredicate { _, _ in session.playStates.last == false }, evaluatedWith: nil)
+        waitForExpectations(timeout: 5)
+        player.releaseResources()
+    }
+
     func test_reportDrmError_emitsTypedErrorOnStatusChannel() {
         let player = RmxAudioPlayer()
         let updater = RecordingStatusUpdater()
@@ -313,6 +340,7 @@ final class FakeAudioDrmSession: AudioDrmSession {
     var onError: ((String) -> Void)?
     var attachedAsset: AVURLAsset?
     var startCalled = false
+    var playStates: [Bool] = []
     var releaseCalled = false
     var releaseCallCount = 0
     var hasKitSession = true
@@ -323,6 +351,10 @@ final class FakeAudioDrmSession: AudioDrmSession {
 
     func start() {
         startCalled = true
+    }
+
+    func setPlaying(_ playing: Bool) {
+        playStates.append(playing)
     }
 
     func release() {

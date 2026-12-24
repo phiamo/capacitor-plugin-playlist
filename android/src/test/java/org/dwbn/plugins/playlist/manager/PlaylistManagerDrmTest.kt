@@ -154,6 +154,26 @@ class PlaylistManagerDrmTest {
     }
 
     @Test
+    fun playAndPause_areReportedToTheCurrentSession() {
+        val session = RecordingSession()
+        AudioDrm.setProvider { _, _ -> session }
+        val manager = PlaylistManager(RuntimeEnvironment.getApplication())
+        assertNull(manager.addItem(drmTrack("a")))
+        val player = ExoPlayer.Builder(RuntimeEnvironment.getApplication()).build()
+        try {
+            manager.attachPlayer(player)
+            assertEquals(false, session.playStates.last())
+            player.playWhenReady = true
+            assertEquals(true, session.playStates.last())
+            player.playWhenReady = false
+            assertEquals(false, session.playStates.last())
+        } finally {
+            manager.detachPlayer()
+            player.release()
+        }
+    }
+
+    @Test
     fun attachPlayer_startsCurrentSession_pauseDoesNotRelease() {
         val session = RecordingSession()
         AudioDrm.setProvider { _, _ -> session }
@@ -423,10 +443,13 @@ class PlaylistManagerDrmTest {
 
         override fun start() {}
 
+        override fun setPlaying(playing: Boolean) {}
+
         override fun release() {}
     }
 
     private class RecordingSession : AudioDrmSession {
+        val playStates = mutableListOf<Boolean>()
         var startCount = 0
         var releaseCount = 0
 
@@ -438,6 +461,10 @@ class PlaylistManagerDrmTest {
 
         override fun start() {
             startCount++
+        }
+
+        override fun setPlaying(playing: Boolean) {
+            playStates += playing
         }
 
         override fun release() {
@@ -453,6 +480,8 @@ class PlaylistManagerDrmTest {
         override fun getDrmSessionManager(): DrmSessionManager = DrmSessionManager.DRM_UNSUPPORTED
 
         override fun start() {}
+
+        override fun setPlaying(playing: Boolean) {}
 
         override fun release() {}
     }

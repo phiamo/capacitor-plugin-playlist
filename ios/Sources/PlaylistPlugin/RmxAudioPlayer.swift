@@ -257,7 +257,7 @@ final class RmxAudioPlayer: NSObject {
         registerTrackObservers(replacement)
         avQueuePlayer.queuedAudioTracks[resolvedIndex] = replacement
         if isCurrent {
-            replacement.startDrmSessionIfNeeded()
+            startDrmSession(of: replacement)
             // Stream→local swap of the playing item: do not keep the old stream head
             // (often the end) or auto-play before FairPlay is ready. JS follows with
             // playTrackById. A paused FairPlay .movpkg with
@@ -508,6 +508,15 @@ final class RmxAudioPlayer: NSObject {
         onStatus(.rmxstatus_ITEM_REMOVED, trackId: track?.trackId, param: track?.toDict())
     }
 
+    private func startDrmSession(of track: AudioTrack?) {
+        track?.startDrmSessionIfNeeded()
+        reportPlayState(to: track)
+    }
+
+    private func reportPlayState(to track: AudioTrack?) {
+        track?.drmSession?.setPlaying(avQueuePlayer.timeControlStatus != .paused)
+    }
+
     // MARK: - player actions
 
     ///
@@ -681,7 +690,7 @@ final class RmxAudioPlayer: NSObject {
             if startIndex >= 0 {
                 avQueuePlayer.setCurrentIndex(startIndex)
             }
-            avQueuePlayer.currentAudioTrack?.startDrmSessionIfNeeded()
+            startDrmSession(of: avQueuePlayer.currentAudioTrack)
         }
         
         if startPosition > 0 {
@@ -933,16 +942,17 @@ final class RmxAudioPlayer: NSObject {
                 onStatus(.rmxstatus_PAUSE, trackId: playerItem.trackId, param: trackStatus)
             }
         case "status":
-            DispatchQueue.main.debounce(interval: 0.2, context: self, action: { [self] in
-                let playerItem = object as? AudioTrack
-                handleTrackStatusEvent(playerItem)
-            })
+            // Never drop one: readyToPlay runs the deferred seek, failed reports the error.
+            DispatchQueue.main.async { [self] in
+                handleTrackStatusEvent(object as? AudioTrack)
+            }
         case "timeControlStatus":
             let player = object as? AVBidirectionalQueuePlayer
 
             guard let playerItem = player?.currentAudioTrack else {
                 return
             }
+            reportPlayState(to: playerItem)
             guard lastTrackId != playerItem.trackId || player?.isAtBeginning ?? false else {
                 return // todo should call super instead or?
             }
@@ -958,10 +968,9 @@ final class RmxAudioPlayer: NSObject {
                 onStatus(.rmxstatus_PAUSE, trackId: playerItem.trackId, param: trackStatus)
             }
         case "duration":
-            DispatchQueue.main.debounce(interval: 0.5, context: self, action: { [self] in
-                let playerItem = object as? AudioTrack
-                handleTrackDuration(playerItem)
-            })
+            DispatchQueue.main.async { [self] in
+                handleTrackDuration(object as? AudioTrack)
+            }
         case "loadedTimeRanges":
             let playerItem = object as? AudioTrack
             handleTrackBuffering(playerItem)
@@ -1123,7 +1132,7 @@ final class RmxAudioPlayer: NSObject {
         }
 
         if let playerItem {
-            playerItem.startDrmSessionIfNeeded()
+            startDrmSession(of: playerItem)
         }
 
         if avQueuePlayer.isAtEnd && avQueuePlayer.currentItem == nil {

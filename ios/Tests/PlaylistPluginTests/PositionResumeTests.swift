@@ -2,6 +2,16 @@ import AVFoundation
 import XCTest
 @testable import PlaylistPlugin
 
+func makeSilentAudioFile(seconds: Double) throws -> URL {
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).caf")
+    let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 8000, channels: 1))
+    let frames = AVAudioFrameCount(seconds * format.sampleRate)
+    let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames))
+    buffer.frameLength = frames
+    try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
+    return url
+}
+
 @MainActor
 private func makeTrackWithPosition(id: String, startPosition: Double? = nil) -> AudioTrack {
     var dict: [String: Any] = [
@@ -45,6 +55,30 @@ final class PositionResumeTests: XCTestCase {
         let track = makeTrackWithPosition(id: "a", startPosition: 12.5)
         let dict = track.toDict()
         XCTAssertEqual((dict?["startPosition"] as? NSNumber)?.doubleValue, 12.5)
+    }
+
+    // MARK: - Deferred resume
+
+    /// `duration` and `status` shared one debounce, so a readyToPlay right after the duration was
+    /// dropped and the track started at 0 instead of the deferred position.
+    func testReadyToPlayRightAfterDuration_stillSeeksToTheDeferredPosition() throws {
+        let file = try makeSilentAudioFile(seconds: 20)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let track = try XCTUnwrap(AudioTrack.initWithDictionary(["trackId": "a", "assetUrl": file.absoluteString]))
+        let player = RmxAudioPlayer()
+        player.setTracks([track], startIndex: 0, startPosition: 0)
+        expectation(for: NSPredicate { _, _ in track.status == .readyToPlay }, evaluatedWith: nil)
+        waitForExpectations(timeout: 5)
+        RunLoop.main.run(until: Date().addingTimeInterval(1))
+
+        track.startPositionSeconds = 7
+        player.observeValue(forKeyPath: "duration", of: track, change: [:], context: nil)
+        player.observeValue(forKeyPath: "status", of: track, change: [:], context: nil)
+
+        expectation(for: NSPredicate { _, _ in abs(track.currentTime().seconds - 7) < 0.5 }, evaluatedWith: nil)
+        waitForExpectations(timeout: 3)
+        XCTAssertEqual(track.startPositionSeconds, 0)
+        player.releaseResources()
     }
 
     // MARK: - AVBidirectionalQueuePlayer target selection
